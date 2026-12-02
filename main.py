@@ -14,9 +14,9 @@ class Simulation:
         self.canvas = tk.Canvas(self.window, width = dimentions, height = dimentions, bg = "white")
         self.canvas.pack( padx = 5, pady = 5)
 
-        self.john = Agent(10,18,"blue","John Connor")
-        self.t800 = Agent(10,10,"green","T-800")
-        self.t1000 = Agent(10,2,"red","T-1000")
+        self.john = Agent(18,1,"blue","John Connor")
+        self.t800 = Agent(1,1,"green","T-800")
+        self.t1000 = Agent(1,18,"red","T-1000")
 
         self.active = False
         self.Start_button = tk.Button(self.window, text = "Start", command = self.startSimulation)
@@ -35,6 +35,15 @@ class Simulation:
                 y2 = (y1 + self.cellSize) - gap
 
                 self.canvas.create_rectangle(x1, y1, x2, y2, fill = "grey")
+
+        for agent in [self.john, self.t800, self.t1000]:
+            gap = 7
+            x1 = (agent.x * self.cellSize) + gap
+            y1 = (agent.y * self.cellSize) + gap
+            x2 = (x1 + self.cellSize) -gap
+            y2 = (y1 + self.cellSize) - gap
+
+            self.canvas.create_rectangle(x1, y1, x2, y2, fill = agent.colour)
 
     def updateSimulation(self):
         if self.active == True:
