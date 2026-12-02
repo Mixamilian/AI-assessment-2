@@ -10,11 +10,51 @@ class Simulation:
         self.environment = grid(size = 20)
         self.cellSize = 25
 
-        self.canvas = tk.Canvas(self.window, self.environment.size, bg = "white")
+        dimentions = self.environment.size *self.cellSize
+        self.canvas = tk.Canvas(self.window, width = dimentions, height = dimentions, bg = "white")
         self.canvas.pack( padx = 5, pady = 5)
 
+        self.john = Agent(10,18,"blue","John Connor")
+        self.t800 = Agent(10,10,"green","T-800")
+        self.t1000 = Agent(10,2,"red","T-1000")
+
         self.active = False
-        self.Start_button = tk.Button(self.window, Text = "Start", command = self.Start)
+        self.Start_button = tk.Button(self.window, text = "Start", command = self.startSimulation)
         self.Start_button.pack( pady = 5)
 
         self.draw_grid()
+
+    def draw_grid(self):
+
+        for x in range(self.environment.size):
+            for y in range(self.environment.size):
+                x1 = x * self.cellSize
+                y1 = y * self.cellSize
+                x2 = x1 + self.cellSize
+                y2 = y1 + self.cellSize
+
+                self.canvas.create_rectangle(x1, y1, x2, y2, fill = "grey")
+
+    def updateSimulation(self):
+        if self.active == True:
+
+
+            self.draw_grid()
+
+
+    def startSimulation(self):
+        if self.active == False:
+            self.active = True
+            self.Start_button.config(text = "Stop")
+        else:
+             self.active = False
+             self.Start_button.config(text="Start")
+
+
+
+
+
+if __name__ == "__main__":
+    window = tk.Tk()
+    sim = Simulation(window)
+    window.mainloop()
