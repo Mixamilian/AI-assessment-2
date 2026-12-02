@@ -28,10 +28,11 @@ class Simulation:
 
         for x in range(self.environment.size):
             for y in range(self.environment.size):
-                x1 = x * self.cellSize
-                y1 = y * self.cellSize
-                x2 = x1 + self.cellSize
-                y2 = y1 + self.cellSize
+                gap = 5
+                x1 = (x * self.cellSize) + gap
+                y1 = (y * self.cellSize) + gap
+                x2 = (x1 + self.cellSize) -gap
+                y2 = (y1 + self.cellSize) - gap
 
                 self.canvas.create_rectangle(x1, y1, x2, y2, fill = "grey")
 
