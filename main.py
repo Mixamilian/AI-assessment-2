@@ -26,6 +26,7 @@ class Simulation:
 
     def draw_grid(self):
 
+        self.canvas.delete("all")
         for x in range(self.environment.size):
             for y in range(self.environment.size):
                 gap = 5
@@ -37,7 +38,7 @@ class Simulation:
                 self.canvas.create_rectangle(x1, y1, x2, y2, fill = "grey")
 
         for agent in [self.john, self.t800, self.t1000]:
-            gap = 7
+            gap = 5
             x1 = (agent.x * self.cellSize) + gap
             y1 = (agent.y * self.cellSize) + gap
             x2 = (x1 + self.cellSize) -gap
@@ -47,15 +48,20 @@ class Simulation:
 
     def updateSimulation(self):
         if self.active == True:
-
-
+            self.john.movement(self.environment)
+            self.t800.movement(self.environment)
+            self.t1000.movement(self.environment)
             self.draw_grid()
+            self.window.after(100,self.updateSimulation)
+
+
 
 
     def startSimulation(self):
         if self.active == False:
             self.active = True
             self.Start_button.config(text = "Stop")
+            self.updateSimulation()
         else:
              self.active = False
              self.Start_button.config(text="Start")
