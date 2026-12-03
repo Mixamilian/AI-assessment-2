@@ -6,17 +6,18 @@ from main import *
 
 class Agent:
 
-    def __init__(self, x, y, colour, name, target):
+    def __init__(self, x, y, colour, name, target, vision):
         self.x = x
         self.y = y
         self.colour = colour
         self.name = name
         self.target = target
         self.state = "Wandering"
+        self.vision = vision
 
 
 
-    def movement(self, environment):
+    def movement(self, environment, agentList):
 
 
 
@@ -26,14 +27,21 @@ class Agent:
         for i, j in move:
             mx, my = self.x + i, self.y + j
             if 0 <= mx <environment.size and  0 <= my <environment.size:
-                valid.append((mx, my))
+                occupied = False
+                for agent in agentList:
+                    if agent.x == mx and agent.y == my:
+                        if agent != self and agent != self.target:
+                            occupied = True
+                            break
+                if occupied  == False:
+                    valid.append((mx, my))
 
         if self.name != "John Connor":
             pyth = ((self.x - self.target.x)**2 + (self.y - self.target.y)**2)**0.5
         else:
-            pyth = 5
+            pyth = 10
 
-        if pyth <= 3:
+        if pyth <= self.vision:
             self.state = "Active"
         else:
             self.state = "Wandering"
@@ -48,5 +56,19 @@ class Agent:
                 if distance<best_distance:
                     best_distance = distance
                     best_move = possible
-            self.x, self.y = best_move
+
+# T-800 logic
+            if self.name == "T-800":
+                if best_distance == 0:
+                    self.x,self.y = self.x, self.y
+                else:
+                    self.x, self.y = best_move
+
+
+            if self.name == "T-1000":
+                self.x, self.y = best_move
+
+            if self.name == "John Connor":
+                self.x, self.y = best_move
+
 

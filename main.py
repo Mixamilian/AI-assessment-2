@@ -15,9 +15,9 @@ class Simulation:
         self.canvas.pack( padx = 5, pady = 5)
 
 
-        self.john = Agent(18,1,"blue","John Connor", None)
-        self.t1000 = Agent(1,18,"red","T-1000",self.john)
-        self.t800 = Agent(1, 1, "green", "T-800", self.t1000)
+        self.john = Agent(18,1,"blue","John Connor", None,2)
+        self.t1000 = Agent(1,18,"red","T-1000",self.john,3)
+        self.t800 = Agent(1, 1, "green", "T-800", self.john,5)
 
         self.active = False
         self.Start_button = tk.Button(self.window, text = "Start", command = self.startSimulation)
@@ -49,9 +49,29 @@ class Simulation:
 
     def updateSimulation(self):
         if self.active == True:
-            self.john.movement(self.environment)
-            self.t800.movement(self.environment)
-            self.t1000.movement(self.environment)
+
+            agentList = [self.john, self.t800, self.t1000]
+            self.john.movement(self.environment,agentList)
+            self.t800.movement(self.environment,agentList)
+            self.t1000.movement(self.environment,agentList)
+
+            if (self.t1000.state == "Active" and self.t800.state == "Active"):
+                self.t800.target = self.t1000
+                self.t800.vision = 20
+            else:
+                self.t800.target = self.john
+                self.t800.vision = 10
+
+
+            if (self.t1000.x == self.john.x and self.t1000.y == self.john.y):
+                print("T-1000 has killed john")
+                self.startSimulation()
+                return
+            elif(self.t800.x == self.t1000.x and self.t800.y == self.t1000.y):
+                print("T-800 has killed t1000")
+                self.startSimulation()
+                return
+
             self.draw_grid()
             self.window.after(100,self.updateSimulation)
 
