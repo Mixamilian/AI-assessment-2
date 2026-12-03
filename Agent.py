@@ -48,7 +48,7 @@ class Agent:
 
         if len(valid) > 0 and self.state == "Wandering":
             self.x, self.y = random.choice(valid)
-        elif self.state == "Active":
+        elif self.state == "Active" or self.state == "Protect":
             best_distance = 1000000
             best_move = []
             for possible in valid:
@@ -59,7 +59,7 @@ class Agent:
 
 # T-800 logic
             if self.name == "T-800":
-                if best_distance == 0:
+                if self.state != "Protect" and best_distance == 0:
                     self.x,self.y = self.x, self.y
                 else:
                     self.x, self.y = best_move

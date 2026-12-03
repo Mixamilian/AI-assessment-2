@@ -57,6 +57,7 @@ class Simulation:
 
             if (self.t1000.state == "Active" and self.t800.state == "Active"):
                 self.t800.target = self.t1000
+                self.t800.state = "Protect"
                 self.t800.vision = 20
             else:
                 self.t800.target = self.john
