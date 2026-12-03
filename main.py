@@ -14,9 +14,10 @@ class Simulation:
         self.canvas = tk.Canvas(self.window, width = dimentions, height = dimentions, bg = "white")
         self.canvas.pack( padx = 5, pady = 5)
 
-        self.john = Agent(18,1,"blue","John Connor")
-        self.t800 = Agent(1,1,"green","T-800")
-        self.t1000 = Agent(1,18,"red","T-1000")
+
+        self.john = Agent(18,1,"blue","John Connor", None)
+        self.t1000 = Agent(1,18,"red","T-1000",self.john)
+        self.t800 = Agent(1, 1, "green", "T-800", self.t1000)
 
         self.active = False
         self.Start_button = tk.Button(self.window, text = "Start", command = self.startSimulation)
