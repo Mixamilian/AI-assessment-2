@@ -17,7 +17,7 @@ class Agent:
 
 
 
-    def movement(self, environment, agentList):
+    def movement(self, environment, agentList,obstacleList,safeZone):
 
 
 
@@ -26,14 +26,15 @@ class Agent:
 
         for i, j in move:
             mx, my = self.x + i, self.y + j
-            if 0 <= mx <environment.size and  0 <= my <environment.size:
+            if 0 <= mx <environment.size and  0 <= my <environment.size and (mx,my) not in obstacleList:
                 occupied = False
-                for agent in agentList:
-                    if agent.x == mx and agent.y == my:
-                        if agent != self and agent != self.target:
-                            occupied = True
-                            break
-                if occupied  == False:
+                if occupied == False:
+                    for agent in agentList:
+                        if agent.x == mx and agent.y == my:
+                            if agent != self and agent != self.target:
+                                occupied = True
+                                break
+                if occupied == False:
                     valid.append((mx, my))
 
         if self.name != "John Connor":

@@ -19,6 +19,7 @@ class Simulation:
         self.t1000 = Agent(18,1,"red","T-1000",self.john,3)
         self.t800 = Agent(1, 18, "green", "T-800", self.john,5)
 
+
         self.active = False
         self.Start_button = tk.Button(self.window, text = "Start", command = self.startSimulation)
         self.Start_button.pack( pady = 5)
@@ -56,9 +57,12 @@ class Simulation:
         if self.active == True:
 
             agentList = [self.john, self.t800, self.t1000]
-            self.john.movement(self.environment,agentList)
-            self.t800.movement(self.environment,agentList)
-            self.t1000.movement(self.environment,agentList)
+            obstacleList = self.environment.obstacles
+            safeZone = self.environment.safeZone
+
+            self.john.movement(self.environment,agentList,obstacleList,safeZone)
+            self.t800.movement(self.environment,agentList,obstacleList,safeZone)
+            self.t1000.movement(self.environment,agentList,obstacleList,safeZone)
 
             if (self.t1000.state == "Active" and self.t800.state == "Active"):
                 self.t800.target = self.t1000
