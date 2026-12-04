@@ -15,9 +15,9 @@ class Simulation:
         self.canvas.pack( padx = 5, pady = 5)
 
 
-        self.john = Agent(18,1,"blue","John Connor", None,2)
-        self.t1000 = Agent(1,18,"red","T-1000",self.john,3)
-        self.t800 = Agent(1, 1, "green", "T-800", self.john,5)
+        self.john = Agent(1,1,"blue","John Connor", None,2)
+        self.t1000 = Agent(18,1,"red","T-1000",self.john,3)
+        self.t800 = Agent(1, 18, "green", "T-800", self.john,5)
 
         self.active = False
         self.Start_button = tk.Button(self.window, text = "Start", command = self.startSimulation)
@@ -36,7 +36,12 @@ class Simulation:
                 x2 = (x1 + self.cellSize) -gap
                 y2 = (y1 + self.cellSize) - gap
 
-                self.canvas.create_rectangle(x1, y1, x2, y2, fill = "grey")
+                if ((x,y) in self.environment.obstacles):
+                    self.canvas.create_rectangle(x1,y1,x2,y2,fill = "black")
+                elif ((x,y) == self.environment.safeZone):
+                    self.canvas.create_rectangle(x1,y1,x2,y2,fill = "yellow")
+                else:
+                    self.canvas.create_rectangle(x1, y1, x2, y2, fill = "grey")
 
         for agent in [self.john, self.t800, self.t1000]:
             gap = 5
