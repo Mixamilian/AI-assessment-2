@@ -15,9 +15,9 @@ class Simulation:
         self.canvas.pack( padx = 5, pady = 5)
 
 
-        self.john = Agent(18,16,"blue","John Connor", self.environment.safeZone,2)
+        self.john = Agent(1,1,"blue","John Connor", self.environment.safeZone,2)
         self.t1000 = Agent(18,1,"red","T-1000",self.john,3)
-        self.t800 = Agent(1, 18, "green", "T-800", self.john,5)
+        self.t800 = Agent(1, 18, "green", "T-800", self.john,3)
 
 
         self.active = False
