@@ -17,7 +17,7 @@ class Agent:
 
 
 
-    def movement(self, environment, agentList,obstacleList,safeZone):
+    def movement(self, environment, agentList, obstacleList):
 
 
 
@@ -39,8 +39,11 @@ class Agent:
 
         if self.name != "John Connor":
             pyth = ((self.x - self.target.x)**2 + (self.y - self.target.y)**2)**0.5
+        elif self.name == "John Connor":
+            pyth = ((self.x - self.target[0])**2 + (self.y - self.target[1])**2)**0.5
         else:
-            pyth = 10
+            pyth = 100000
+
 
         if pyth <= self.vision:
             self.state = "Active"
@@ -53,7 +56,10 @@ class Agent:
             best_distance = 1000000
             best_move = []
             for possible in valid:
-                distance = (possible[0]-self.target.x)**2 + (possible[1]-self.target.y)**2
+                if self.name != "John Connor":
+                    distance = (possible[0]-self.target.x)**2 + (possible[1]-self.target.y)**2
+                else:
+                    distance = (possible[0]-self.target[0])**2 + (possible[1]-self.target[1])**2
                 if distance<best_distance:
                     best_distance = distance
                     best_move = possible

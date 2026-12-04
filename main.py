@@ -15,7 +15,7 @@ class Simulation:
         self.canvas.pack( padx = 5, pady = 5)
 
 
-        self.john = Agent(1,1,"blue","John Connor", None,2)
+        self.john = Agent(18,16,"blue","John Connor", self.environment.safeZone,2)
         self.t1000 = Agent(18,1,"red","T-1000",self.john,3)
         self.t800 = Agent(1, 18, "green", "T-800", self.john,5)
 
@@ -58,11 +58,11 @@ class Simulation:
 
             agentList = [self.john, self.t800, self.t1000]
             obstacleList = self.environment.obstacles
-            safeZone = self.environment.safeZone
 
-            self.john.movement(self.environment,agentList,obstacleList,safeZone)
-            self.t800.movement(self.environment,agentList,obstacleList,safeZone)
-            self.t1000.movement(self.environment,agentList,obstacleList,safeZone)
+
+            self.john.movement(self.environment,agentList,obstacleList)
+            self.t800.movement(self.environment,agentList,obstacleList)
+            self.t1000.movement(self.environment,agentList,obstacleList)
 
             if (self.t1000.state == "Active" and self.t800.state == "Active"):
                 self.t800.target = self.t1000
@@ -79,6 +79,10 @@ class Simulation:
                 return
             elif(self.t800.x == self.t1000.x and self.t800.y == self.t1000.y):
                 print("T-800 has killed t1000")
+                self.startSimulation()
+                return
+            elif(self.john.x == self.environment.safeZone[0] and self.john.y == self.environment.safeZone[1]):
+                print("John has Reached the SafeZone")
                 self.startSimulation()
                 return
 
