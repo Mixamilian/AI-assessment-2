@@ -71,7 +71,7 @@ class Simulation:
                 self.t800.vision = 20
             else:
                 self.t800.target = self.john
-                self.t800.vision = 10
+                self.t800.vision = 3
 
 
             if (self.t1000.x == self.john.x and self.t1000.y == self.john.y):
