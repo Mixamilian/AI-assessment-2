@@ -14,6 +14,8 @@ class Agent:
         self.target = target
         self.state = "Wandering"
         self.vision = vision
+        self.terminal = False
+
 
 
 
@@ -47,6 +49,10 @@ class Agent:
 
         if pyth <= self.vision:
             self.state = "Active"
+            if self.terminal ==False:
+                print(self.name +" has found "+ self.target.name)
+                self.terminal = True
+
         else:
             self.state = "Wandering"
 

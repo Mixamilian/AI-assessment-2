@@ -66,6 +66,7 @@ class Simulation:
 
             if (self.t1000.state == "Active" and self.t800.state == "Active"):
                 self.t800.target = self.t1000
+                print("T-800 is now in pursuit of T-1000")
                 self.t800.state = "Protect"
                 self.t800.vision = 20
             else:
