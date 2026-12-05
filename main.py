@@ -16,7 +16,7 @@ class Simulation:
 
 
         self.john = Agent(1,1,"blue","John Connor", self.environment.safeZone,2)
-        self.t1000 = Agent(18,1,"red","T-1000",self.john,3)
+        self.t1000 = Agent(18,1,"red","T-1000",self.john,4)
         self.t800 = Agent(1, 18, "green", "T-800", self.john,3)
 
 
